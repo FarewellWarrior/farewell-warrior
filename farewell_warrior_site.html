@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farewell Warrior</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #121215;
+      --panel-2: #17171b;
+      --panel-3: #1d1d22;
+      --text: #f5efe5;
+      --muted: #b8ae9a;
+      --crimson: #8c1424;
+      --crimson-2: #b11c31;
+      --gold: #a57a35;
+      --gold-soft: #d2b073;
+      --border: rgba(165, 122, 53, 0.22);
+      --shadow: 0 18px 40px rgba(0,0,0,0.35);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(177, 28, 49, 0.12), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(165, 122, 53, 0.10), transparent 20%),
+        linear-gradient(180deg, #070708 0%, #0d0d10 45%, #09090b 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-box {
+      background: linear-gradient(180deg, rgba(177,28,49,0.16), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand-kicker {
+      color: var(--gold-soft);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 10px;
+    }
+
+    .brand-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .sidebar-nav {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      color: #f2e8d7;
+      font-weight: 600;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: linear-gradient(90deg, rgba(177,28,49,0.18), rgba(255,255,255,0.03));
+      border-color: var(--border);
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+      flex: 0 0 10px;
+    }
+
+    .sidebar-panel {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .sidebar-panel h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-soft);
+    }
+
+    .sidebar-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      background: rgba(9,9,11,0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 480px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #8f1425, #5f0d19);
+      color: #fff;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: var(--shadow);
+    }
+
+    .content {
+      padding: 24px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero {
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(90deg, rgba(6,6,7,0.8) 0%, rgba(6,6,7,0.55) 38%, rgba(6,6,7,0.2) 100%),
+        url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=80') center/cover;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-inner {
+      padding: 38px;
+      max-width: 760px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.3rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: #e1d7c7;
+      font-size: 1.04rem;
+      max-width: 620px;
+      line-height: 1.6;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, var(--crimson), var(--crimson-2));
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.05);
+      color: #f4e9d7;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.018));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .panel h2,
+    .panel h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 6px 0 0;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .song-card,
+    .story-card,
+    .gallery-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .song-card img,
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .song-body,
+    .story-body {
+      padding: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--gold-soft);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-weight: 700;
+    }
+
+    .song-card h3,
+    .story-card h3,
+    .video-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .song-card p,
+    .story-card p,
+    .video-card p,
+    .about-card p,
+    .contact-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .mini-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #f5e9d6;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .video-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 0;
+      border-radius: 18px;
+    }
+
+    .playlist-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .playlist-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .playlist-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .playlist-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .about-card,
+    .contact-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .story-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .footer {
+      padding: 4px 24px 28px;
+      color: var(--muted);
+    }
+
+    .footer-line {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hidden-login {
+      cursor: pointer;
+      color: #f1dfc0;
+      border-bottom: 1px dotted rgba(241,223,192,0.4);
+    }
+
+    #loginModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    #loginModal.open { display: flex; }
+
+    .modal-box {
+      width: min(420px, 100%);
+      background: #121215;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .modal-box input {
+      width: 100%;
+      margin: 8px 0 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0c0c0f;
+      color: #fff;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1080px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .content,
+      .topbar,
+      .footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .song-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding: 24px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .search-box {
+        max-width: none;
+        width: 100%;
+        order: 3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-kicker">Artist dashboard portal</div>
+        <div class="brand-title">Farewell Warrior</div>
+        <p>Debbie’s cinematic music, video, story, and identity hub with a darker app-style portal layout.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="#home"><span class="nav-dot"></span> Home</a>
+        <a class="nav-link" href="#music"><span class="nav-dot"></span> Music Library</a>
+        <a class="nav-link" href="#videos"><span class="nav-dot"></span> Video Portal</a>
+        <a class="nav-link" href="#stories"><span class="nav-dot"></span> Song Stories</a>
+        <a class="nav-link" href="#gallery"><span class="nav-dot"></span> Media Gallery</a>
+        <a class="nav-link" href="#about"><span class="nav-dot"></span> About Debbie</a>
+        <a class="nav-link" href="#contact"><span class="nav-dot"></span> Contact</a>
+      </nav>
+
+      <div class="sidebar-panel">
+        <h3>Featured Mode</h3>
+        <p>Original songs, embedded YouTube portal, story pages, lyrics, and a hidden Debbie footer login trigger.</p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h3>Portal Note</h3>
+        <p>This version is built to feel more like a media app dashboard while still being able to go on free hosting.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="search-box">Search songs, lyrics, videos, story pages…</div>
+        <div class="top-actions">
+          <div class="pill">Originals First</div>
+          <div class="pill">YouTube Portal</div>
+          <div class="avatar">D</div>
+        </div>
+      </div>
+
+      <main class="content">
+        <section class="hero" id="home">
+          <div class="hero-inner">
+            <div class="hero-label">10,000 ancestral warrior feel</div>
+            <h1>Debbie<br>Farewell Warrior</h1>
+            <p>A darker app-dashboard style artist site built to push Debbie’s songs, videos, lyrics, and the why behind the work with a stronger media portal feel.</p>
+            <div class="button-row">
+              <a class="btn primary" href="#videos">Watch Videos</a>
+              <a class="btn secondary" href="#music">Read Lyrics</a>
+              <a class="btn secondary" href="#stories">Hear the Story</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="stack">
+            <div class="panel" id="music">
+              <div class="panel-header">
+                <div>
+                  <h2>Music Library</h2>
+                  <p class="panel-sub">App-style cards for Debbie originals, tributes, and outside references.</p>
+                </div>
+                <div class="pill">Originals / Covers / External</div>
+              </div>
+
+              <div class="song-grid">
+                <article class="song-card">
+                  <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80" alt="Featured song" />
+                  <div class="song-body">
+                    <div class="tag">Debbie Original</div>
+                    <h3>Song Title One</h3>
+                    <p>Replace this with Debbie’s real song summary and use the buttons below for video, lyrics, and story flow.</p>
+                    <div class="mini-row">
+                      <a class="mini-btn" href="#videos">Watch / Listen</a>
+                      <a class="mini-btn" href="#stories">Lyrics</a>
+                      <a class="mini-btn" href="#stories">Why Behind It</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="song-card">
+                  <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80" alt="Second song" />
+                  <div class="song-body">
+                    <div class="tag">Licensed / Tribute</div>
+                    <h3>Song Title Two</h3>
+                    <p>Use this slot for approved or tribute content with note fields, platform links, and optional permissions.</p>
+                    <div class="mini-row">
+                      <a class="mini-btn" href="#videos">Watch / Listen</a>
+                      <a class="mini-btn" href="#stories">Story</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="song-card">
+                  <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1200&q=80" alt="Reference song" />
+                  <div class="song-body">
+                    <div class="tag">External Reference</div>
+                    <h3>Referenced Song</h3>
+                    <p>For outside songs, link to the official artist or official page instead of posting lyrics by default.</p>
+                    <div class="mini-row">
+                      <a class="mini-btn" href="https://youtube.com" target="_blank" rel="noreferrer">Official Link</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="song-card">
+                  <img src="https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?auto=format&fit=crop&w=1200&q=80" alt="More music" />
+                  <div class="song-body">
+                    <div class="tag">Featured Release</div>
+                    <h3>Song Title Three</h3>
+                    <p>Add more Debbie material here and keep the library growing like a streaming-style portal.</p>
+                    <div class="mini-row">
+                      <a class="mini-btn" href="#videos">Play</a>
+                      <a class="mini-btn" href="#stories">Story</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="panel" id="stories">
+              <div class="panel-header">
+                <div>
+                  <h2>Song Stories</h2>
+                  <p class="panel-sub">Dedicated story sections for Debbie’s originals with lyrics and why behind the song.</p>
+                </div>
+              </div>
+
+              <div class="story-list">
+                <article class="story-card">
+                  <div class="story-body">
+                    <div class="tag">Original Story Page</div>
+                    <h3>Song Title One</h3>
+                    <p><strong>Why behind the song:</strong> Put Debbie’s real explanation here. This is where the emotional origin, memory, event, or message goes.</p>
+                    <p><strong>Lyrics:</strong> Add full lyrics here for Debbie-owned songs only.</p>
+                    <div class="mini-row">
+                      <a class="mini-btn" href="#videos">Related Video</a>
+                      <a class="mini-btn" href="#music">Back to Music</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="story-card">
+                  <div class="story-body">
+                    <div class="tag">External Reference Logic</div>
+                    <h3>Referenced Song Page</h3>
+                    <p>For songs Debbie does not own, use this section for commentary, meaning, and the official outbound link only.</p>
+                    <div class="mini-row">
+                      <a class="mini-btn" href="https://youtube.com" target="_blank" rel="noreferrer">Official Source</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="panel" id="videos">
+              <div class="panel-header">
+                <div>
+                  <h2>Video Portal</h2>
+                  <p class="panel-sub">Embedded YouTube player inside a media portal-style panel.</p>
+                </div>
+              </div>
+
+              <div class="video-card">
+                <iframe class="video-frame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <div>
+                  <h3>Featured Video</h3>
+                  <p>Replace the YouTube ID with Debbie’s real video. This keeps normal YouTube playback behavior while making the site feel like a portal.</p>
+                </div>
+              </div>
+
+              <div class="playlist-list">
+                <div class="playlist-item">
+                  <div>
+                    <strong>Latest Videos</strong>
+                    <span>Use this row for recent uploads.</span>
+                  </div>
+                  <span>Open</span>
+                </div>
+                <div class="playlist-item">
+                  <div>
+                    <strong>Original Songs Playlist</strong>
+                    <span>Point this to Debbie’s main YouTube playlist.</span>
+                  </div>
+                  <span>Open</span>
+                </div>
+                <div class="playlist-item">
+                  <div>
+                    <strong>Behind the Song Clips</strong>
+                    <span>Use for story or introduction videos.</span>
+                  </div>
+                  <span>Open</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" id="gallery">
+              <div class="panel-header">
+                <div>
+                  <h2>Media Gallery</h2>
+                  <p class="panel-sub">Promo photos, performance stills, and behind-the-scenes visuals.</p>
+                </div>
+              </div>
+
+              <div class="gallery-grid">
+                <div class="gallery-card"><img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80" alt="Gallery 1" /></div>
+                <div class="gallery-card"><img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=900&q=80" alt="Gallery 2" /></div>
+                <div class="gallery-card"><img src="https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?auto=format&fit=crop&w=900&q=80" alt="Gallery 3" /></div>
+                <div class="gallery-card"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="Gallery 4" /></div>
+              </div>
+            </div>
+
+            <div class="panel" id="about">
+              <div class="panel-header">
+                <div>
+                  <h2>About Debbie</h2>
+                  <p class="panel-sub">Short bio, mission, and Farewell Warrior identity block.</p>
+                </div>
+              </div>
+
+              <div class="about-card">
+                <p>Replace this with Debbie’s real biography, the meaning behind Farewell Warrior, and the personal message she wants visitors to feel when they enter the site.</p>
+              </div>
+            </div>
+
+            <div class="panel" id="contact">
+              <div class="panel-header">
+                <div>
+                  <h2>Contact / Booking / Press</h2>
+                  <p class="panel-sub">Use this for Debbie’s contact, social, and platform links.</p>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <p>Email: debbie@example.com</p>
+                <p>YouTube · Spotify · Apple Music · Press Inquiries</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-line">
+          <div>© 2026 Farewell Warrior — <span class="hidden-login" id="debbieTrigger">Debbie</span>. All rights reserved.</div>
+          <div>Artist dashboard media portal</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="loginModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3>Admin Login</h3>
+      <p class="small-note">This is the hidden Debbie footer login placeholder. It opens from the footer and can later be connected to real authentication if you want.</p>
+      <input type="text" placeholder="Username" />
+      <input type="password" placeholder="Password" />
+      <div class="modal-actions">
+        <button class="btn primary" type="button" onclick="closeLogin()">Sign In</button>
+        <button class="btn secondary" type="button" onclick="closeLogin()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('loginModal');
+    const trigger = document.getElementById('debbieTrigger');
+    trigger.addEventListener('click', () => modal.classList.add('open'));
+    function closeLogin() { modal.classList.remove('open'); }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeLogin(); });
+  </script>
+</body>
+</html>
